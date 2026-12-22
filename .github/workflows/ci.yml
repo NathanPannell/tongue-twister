@@ -25,9 +25,9 @@ jobs:
       - name: Secret scan
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --redact --no-banner
   browser:
-    runs-on: macos-15                                        # GitHub's Linux machines have no GPU: the 3D would run at about 1 frame a second there
-    timeout-minutes: 20
-    env: { BROWSER_SLOTS: 1 }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env: { NO_DRAW: 1 }                                      # no GPU here, and software 3D runs at about 1 frame a second: everything runs except the drawing itself
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

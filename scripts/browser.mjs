@@ -21,6 +21,9 @@ export async function serve(env = {}) {
 export async function launch() {
   const free = await slot(), gpu = process.platform === 'win32' ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
   let b; try { b = await chromium.launch({ channel: 'chrome', args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required', ...gpu] }); } catch (e) { free(); throw e; }
+  if (process.env.NO_DRAW) {                                 // for machines without a GPU: WebGL is there and the whole game runs, but nothing is rasterised
+    const make = b.newContext.bind(b); b.newContext = async o => { const c = await make(o); await c.addInitScript(() => { for (const k of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) WebGL2RenderingContext.prototype[k] = () => {}; }); return c; };
+  }
   return { browser: b, close: async () => { try { await b.close(); } finally { free(); } } };
 }
 export async function open(browser, url, { w = 390, h = 844, query = '', howto = false, dpr } = {}) {

@@ -48,7 +48,7 @@ Some mobile networks block all of that. To cover those too, deploy on Vercel wit
 npm ci
 npm start               # http://localhost:5180
 npm test                # rules, level fairness, netcode
-npm run test:browser    # the real game in headless Chrome
+npm run test:browser    # the real game in headless Chrome (NO_DRAW=1 on a machine without a GPU)
 npm run lint
 npm run shots -- out --scene home,play,win --auto --sheet sheet.jpg
 ```
