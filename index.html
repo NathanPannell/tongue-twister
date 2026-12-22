@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tongue Twister</title>
+<meta name="description" content="A co-op climb for two chameleons. Sling up the tree by your tongue, twist past your buddy at the gaps, and beat the rising water.">
+<meta name="theme-color" content="#2c5a22">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<canvas id="c" aria-label="Tongue Twister game"></canvas>
+<button id="mute" class="ui" aria-label="Toggle sound"></button>
+<div id="modes" class="ui"></div>
+<button id="share" class="ui" hidden>Share score</button>
+<div id="hud" hidden></div>
+<div id="toast" aria-live="polite"></div>
+<div id="hint"></div>
+<div id="scr" hidden><div id="sx"></div><div id="sn" class="ol"></div><div id="acts"><button id="play" class="btn" type="button"></button></div><p id="st" class="ol"></p></div>
+<!-- Plain scripts sharing one global scope, in dependency order. No build step. -->
+<script src="js/world.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/cham.js"></script>
+<script src="js/music.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/polish.js"></script>
+<script src="js/game.js"></script>
+<script src="js/net.js"></script>
+<script src="js/frame.js"></script>
+<script src="js/clay3d.js"></script>
+<script src="js/world3d.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

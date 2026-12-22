@@ -1,0 +1,77 @@
+/* UI asset (Tongue Twister): warm golden-hour jungle, two fonts (Lilita One display, Nunito body). ui.js paints the art on #uiBg / #uiFx. */
+body.uk{--ol:#2b1a12;--pri:#ffd23f;--pri2:#ff8a1f;--sec:#ff6fae;--sec2:#c23a78;--rib:#ff6fae;--rib2:#a35ee0}
+/* home + results: the art is ours, no dim scrim and no kit logo/panel (ui.js draws the logo and the WIN / LOSE scenes) */
+body[data-uis=title] #scr,body[data-uis=over] #scr{background:none!important}
+body[data-uis=title] #sx,body[data-uis=over] #sx{visibility:hidden}
+body[data-uis=title] #scr{justify-content:flex-end!important;padding-bottom:max(30px,calc(env(safe-area-inset-bottom) + 22px))!important}
+body[data-uis=over] #scr{justify-content:flex-end!important;padding-bottom:max(30px,calc(env(safe-area-inset-bottom) + 22px))!important}
+
+/* big glossy mango-gold Play with a brown ink lip */
+body #scr #play.btn,body #scr #play.btn:active{font:400 clamp(30px,9vw,40px)/1 'Lilita One',system-ui,sans-serif!important;letter-spacing:.02em;color:#fff!important;
+  -webkit-text-stroke:.14em #2b1a12!important;paint-order:stroke fill;text-shadow:0 .08em 0 #2b1a12!important;
+  min-width:min(300px,80vw);padding:18px 30px 20px!important;border:4px solid #2b1a12!important;border-radius:999px!important;
+  background:radial-gradient(ellipse at 35% 20%,#fff6b0 0,rgba(255,246,176,0) 40%),linear-gradient(#ffd84a,#ffa81f 55%,#f07a12)!important;
+  box-shadow:inset 0 -6px 0 rgba(160,60,0,.35),inset 0 5px 0 rgba(255,255,255,.5),0 7px 0 #2b1a12,0 14px 24px rgba(60,20,0,.35)!important}
+body #scr #play.btn:active{transform:translateY(4px) scale(.98)!important;box-shadow:inset 0 -4px 0 rgba(160,60,0,.35),0 3px 0 #2b1a12!important}
+body.uk #modes button{border:3px solid #2b1a12!important;border-radius:999px!important;font-family:'Lilita One',system-ui,sans-serif!important;font-weight:400!important;color:#fff!important;-webkit-text-stroke:.12em #2b1a12;paint-order:stroke fill;
+  background:radial-gradient(ellipse at 35% 20%,#fff6b0 0,rgba(255,246,176,0) 40%),linear-gradient(#ffd84a,#ffa81f 55%,#f07a12)!important;box-shadow:inset 0 -5px 0 rgba(160,60,0,.35),inset 0 4px 0 rgba(255,255,255,.5),0 5px 0 #2b1a12!important;text-shadow:0 .08em 0 #2b1a12}
+
+/* how-to: one short line */
+#uiHow{position:fixed;left:0;right:0;z-index:3;pointer-events:none;text-align:center;bottom:max(206px,calc(env(safe-area-inset-bottom) + 198px));
+  font:400 clamp(16px,4.4vw,19px)/1.2 'Lilita One',system-ui,sans-serif;color:#fff8e0;text-shadow:0 2px 0 #2b1a12,0 0 10px rgba(43,26,18,.6)}
+#uiHow[hidden],#uiCols[hidden]{display:none}
+/* colour pick: clay balls */
+#uiCols{position:fixed;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:12px;padding:8px 14px;border-radius:999px;
+  bottom:max(148px,calc(env(safe-area-inset-bottom) + 140px));background:rgba(43,26,18,.45);border:2px solid rgba(255,224,168,.45)}
+#uiCols button{width:30px;height:30px;border-radius:50%;padding:0;cursor:pointer;border:3px solid #2b1a12;background:var(--c);
+  background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 45%,rgba(0,0,0,.25));box-shadow:0 3px 0 #2b1a12;transition:transform .15s cubic-bezier(.3,2,.5,1)}
+#uiCols button[data-on="1"]{transform:scale(1.25) translateY(-2px);box-shadow:0 0 0 3px #ffd23f,0 4px 0 3px #2b1a12}
+
+/* HUD + toasts in the display font, warm */
+body.uk #toast{color:#ffd23f}
+body.uk .sc{color:#fff3b0}
+/* end screens: no share button */
+#share{display:none!important}
+/* end screens: Rematch (#play) + Home only; everything else hidden */
+body[data-uis=over] #modes,body[data-uis=over] #share{display:none!important}
+body[data-uis=over] #acts{display:flex!important;flex-direction:column;align-items:center;gap:14px}
+body[data-uis=over] #acts[hidden]{display:none!important}
+body #scr #acts button:not(#play),body #home,body #homeBtn{font:400 clamp(20px,5.6vw,24px)/1 'Lilita One',system-ui,sans-serif!important;color:#fff!important;text-shadow:0 .08em 0 #2b1a12!important;-webkit-text-stroke:.12em #2b1a12!important;paint-order:stroke fill;
+  min-width:min(220px,64vw);padding:13px 26px 15px!important;border:3px solid #2b1a12!important;border-radius:999px!important;
+  background:radial-gradient(ellipse at 35% 20%,#fff6b0 0,rgba(255,246,176,0) 40%),linear-gradient(#ffd84a,#ffa81f 55%,#f07a12)!important;box-shadow:inset 0 -5px 0 rgba(160,60,0,.35),inset 0 4px 0 rgba(255,255,255,.5),0 5px 0 #2b1a12!important}
+/* home: the two buttons stacked, never overlapping (Play vs CPU = #play, Play vs Friend = #modes) */
+body[data-uis=title] #acts{display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px!important}
+body[data-uis=title] #modes{position:static!important;transform:none!important;width:auto!important;max-width:none!important;margin:0!important}
+body[data-uis=title] #modes button{min-width:min(260px,72vw);padding:13px 26px 15px!important;font-size:clamp(19px,5.4vw,23px)!important}
+@media (max-height:700px){body #scr #play.btn{padding:12px 26px 14px!important;font-size:clamp(26px,8vw,34px)!important}body[data-uis=title] #modes button{padding:10px 22px 12px!important}}
+/* how-to overlay (first launch) + "?" on home */
+#uiHowto{position:fixed;inset:0;z-index:40}
+#uiHowto[hidden],#uiQ[hidden]{display:none}
+#uiHowto canvas{position:absolute;inset:0;width:100%;height:100%}
+#uiHowto .htCard{position:absolute;left:50%;transform:translateX(-50%);bottom:max(28px,calc(env(safe-area-inset-bottom) + 20px));width:min(360px,90vw);display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:16px 18px 12px;border:4px solid #2b1a12;border-radius:24px;background:linear-gradient(#fff3d6,#ffd79a);box-shadow:0 6px 0 #2b1a12,0 14px 26px rgba(0,0,0,.35)}
+#uiHowto .htDots{display:flex;gap:8px}#uiHowto .htDots i{width:10px;height:10px;border-radius:50%;background:rgba(43,26,18,.25)}#uiHowto .htDots i.on{background:#ff6fae;box-shadow:0 0 0 2px #2b1a12}
+#uiHowto .htLine{margin:0;min-height:2.5em;display:flex;align-items:center;text-align:center;font:400 clamp(17px,4.8vw,21px)/1.2 'Lilita One',system-ui,sans-serif;color:#5a3218}
+#uiHowto .htGo{font:400 clamp(26px,7.5vw,32px)/1 'Lilita One',system-ui,sans-serif;color:#fff;-webkit-text-stroke:.14em #2b1a12;paint-order:stroke fill;text-shadow:0 .08em 0 #2b1a12;
+  width:100%;padding:14px 20px 16px;border:4px solid #2b1a12;border-radius:999px;cursor:pointer;background:linear-gradient(#ffd84a,#ffa81f 55%,#f07a12);box-shadow:inset 0 5px 0 rgba(255,255,255,.5),0 6px 0 #2b1a12}
+#uiHowto .htSkip{background:none;border:0;cursor:pointer;font:400 15px/1 'Lilita One',system-ui,sans-serif;color:#8a5a35;text-decoration:underline;padding:6px}
+#uiQ{position:fixed;z-index:5;top:max(14px,calc(env(safe-area-inset-top) + 10px));left:14px;width:44px;height:44px;border-radius:50%;cursor:pointer;
+  font:400 26px/1 'Lilita One',system-ui,sans-serif;color:#fff;-webkit-text-stroke:.12em #2b1a12;paint-order:stroke fill;border:3px solid #2b1a12;background:linear-gradient(#ffd84a,#f39a1a);box-shadow:0 4px 0 #2b1a12}
+
+/* friend lobby: same card + gold pill language */
+#lobby button{font:400 clamp(18px,5vw,22px)/1 'Lilita One',system-ui,sans-serif!important;color:#fff!important;-webkit-text-stroke:.12em #2b1a12;paint-order:stroke fill;text-shadow:0 .08em 0 #2b1a12;
+  padding:12px 24px 14px!important;border:3px solid #2b1a12!important;border-radius:999px!important;background:linear-gradient(#ffd84a,#ffa81f 55%,#f07a12)!important;box-shadow:inset 0 4px 0 rgba(255,255,255,.5),0 5px 0 #2b1a12!important}
+#lobby,#lobby *{font-family:'Lilita One',system-ui,sans-serif}
+/* TONGUE TWIST action button (play screen): hero gold pill, thumb-sized, swirl icon, squash on press */
+#twist,.twist,#twistBtn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:12px;min-width:min(300px,82vw);min-height:76px;padding:14px 28px 16px!important;
+  font:400 clamp(26px,7.6vw,34px)/1 'Lilita One',system-ui,sans-serif!important;letter-spacing:.02em;color:#fff!important;-webkit-text-stroke:.14em #2b1a12;paint-order:stroke fill;text-shadow:0 .08em 0 #2b1a12!important;
+  border:4px solid #2b1a12!important;border-radius:999px!important;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(ellipse at 35% 20%,#fff6b0 0,rgba(255,246,176,0) 40%),linear-gradient(#ffd84a,#ffa81f 55%,#f07a12)!important;
+  box-shadow:inset 0 -6px 0 rgba(160,60,0,.35),inset 0 5px 0 rgba(255,255,255,.5),0 7px 0 #2b1a12,0 14px 24px rgba(60,20,0,.35)!important;
+  transition:transform .09s cubic-bezier(.3,1.8,.5,1),box-shadow .09s}
+#twist::before,.twist::before,#twistBtn::before{content:'';flex:none;width:1.25em;height:1.25em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M6 20c0-8 7-14 14-14s13 5 13 12-5 11-11 11-9-4-9-8 3-7 7-7 5 3 5 5' stroke='%232b1a12' stroke-width='8'/%3E%3Cpath d='M6 20c0-8 7-14 14-14s13 5 13 12-5 11-11 11-9-4-9-8 3-7 7-7 5 3 5 5' stroke='%23ff6fae' stroke-width='4.5'/%3E%3Cpath d='M34 20c0 8-7 14-14 14' stroke='%232b1a12' stroke-width='8'/%3E%3Cpath d='M34 20c0 8-7 14-14 14' stroke='%23a35ee0' stroke-width='4.5'/%3E%3C/g%3E%3Ccircle cx='25' cy='23' r='3.4' fill='%23ffd0e4' stroke='%232b1a12' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:twSpin 2.4s linear infinite}
+@keyframes twSpin{to{transform:rotate(360deg)}}
+#twist:active,.twist:active,#twistBtn:active,#twist.on,.twist.on{transform:translateY(4px) scale(1.07,.88)!important;box-shadow:inset 0 -4px 0 rgba(160,60,0,.35),0 3px 0 #2b1a12!important}
+#twist[hidden],.twist[hidden],#twistBtn[hidden]{display:none!important}
