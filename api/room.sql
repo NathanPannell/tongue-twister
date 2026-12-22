@@ -1,13 +1,10 @@
-create unlogged table if not exists pl (
-  id text primary key,
+-- Table for the optional relay (api/room.js). The function creates it on first use, so running this by hand is only
+-- needed when DATABASE_URL belongs to a role that may not create tables.
+create unlogged table if not exists tt_net (
   room text not null,
-  name text not null default '',
-  k smallint not null default 0,
-  st text not null default 'wait',
-  start_at bigint,
-  x real not null default 0, y real not null default 0, vx real not null default 0, vy real not null default 0,
-  s smallint not null default 0, score integer not null default 0, lives smallint not null default 3,
-  bugs jsonb not null default '[]',
-  updated_at timestamptz not null default now()
+  role text not null,
+  id text not null,
+  data jsonb not null,
+  seen timestamptz not null default now(),
+  primary key (room, role)
 );
-create index if not exists pl_room on pl (room, updated_at)

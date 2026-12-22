@@ -1,0 +1,8 @@
+node_modules/
+test/
+scripts/
+docs/
+.github/
+*.md
+eslint.config.js
+package-lock.json

@@ -1,77 +1,227 @@
-/* UI asset (Tongue Twister): warm golden-hour jungle, two fonts (Lilita One display, Nunito body). ui.js paints the art on #uiBg / #uiFx. */
-body.uk{--ol:#2b1a12;--pri:#ffd23f;--pri2:#ff8a1f;--sec:#ff6fae;--sec2:#c23a78;--rib:#ff6fae;--rib2:#a35ee0}
-/* home + results: the art is ours, no dim scrim and no kit logo/panel (ui.js draws the logo and the WIN / LOSE scenes) */
-body[data-uis=title] #scr,body[data-uis=over] #scr{background:none!important}
-body[data-uis=title] #sx,body[data-uis=over] #sx{visibility:hidden}
-body[data-uis=title] #scr{justify-content:flex-end!important;padding-bottom:max(30px,calc(env(safe-area-inset-bottom) + 22px))!important}
-body[data-uis=over] #scr{justify-content:flex-end!important;padding-bottom:max(30px,calc(env(safe-area-inset-bottom) + 22px))!important}
+/* Screens and HUD. Sizes multiply var(--s), so one layout fits every phone; short landscape screens get a two-column version. */
 
-/* big glossy mango-gold Play with a brown ink lip */
-body #scr #play.btn,body #scr #play.btn:active{font:400 clamp(30px,9vw,40px)/1 'Lilita One',system-ui,sans-serif!important;letter-spacing:.02em;color:#fff!important;
-  -webkit-text-stroke:.14em #2b1a12!important;paint-order:stroke fill;text-shadow:0 .08em 0 #2b1a12!important;
-  min-width:min(300px,80vw);padding:18px 30px 20px!important;border:4px solid #2b1a12!important;border-radius:999px!important;
-  background:radial-gradient(ellipse at 35% 20%,#fff6b0 0,rgba(255,246,176,0) 40%),linear-gradient(#ffd84a,#ffa81f 55%,#f07a12)!important;
-  box-shadow:inset 0 -6px 0 rgba(160,60,0,.35),inset 0 5px 0 rgba(255,255,255,.5),0 7px 0 #2b1a12,0 14px 24px rgba(60,20,0,.35)!important}
-body #scr #play.btn:active{transform:translateY(4px) scale(.98)!important;box-shadow:inset 0 -4px 0 rgba(160,60,0,.35),0 3px 0 #2b1a12!important}
-body.uk #modes button{border:3px solid #2b1a12!important;border-radius:999px!important;font-family:'Lilita One',system-ui,sans-serif!important;font-weight:400!important;color:#fff!important;-webkit-text-stroke:.12em #2b1a12;paint-order:stroke fill;
-  background:radial-gradient(ellipse at 35% 20%,#fff6b0 0,rgba(255,246,176,0) 40%),linear-gradient(#ffd84a,#ffa81f 55%,#f07a12)!important;box-shadow:inset 0 -5px 0 rgba(160,60,0,.35),inset 0 4px 0 rgba(255,255,255,.5),0 5px 0 #2b1a12!important;text-shadow:0 .08em 0 #2b1a12}
+/* ---------- type ---------- */
+.title,.time,.best,.line,.tag,#count b,#stamp b{margin:0;color:#fff;-webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;text-shadow:0 .08em 0 var(--ink)}
+.title{font-size:calc(46 * var(--s));line-height:1.05;font-weight:400;color:var(--gold);text-align:center;outline:none;text-wrap:balance}
+.line{font-size:max(17px,calc(20 * var(--s)));line-height:1.25;text-align:center;text-wrap:balance;-webkit-text-stroke-width:.24em;text-shadow:0 .1em 0 var(--ink)}
 
-/* how-to: one short line */
-#uiHow{position:fixed;left:0;right:0;z-index:3;pointer-events:none;text-align:center;bottom:max(206px,calc(env(safe-area-inset-bottom) + 198px));
-  font:400 clamp(16px,4.4vw,19px)/1.2 'Lilita One',system-ui,sans-serif;color:#fff8e0;text-shadow:0 2px 0 #2b1a12,0 0 10px rgba(43,26,18,.6)}
-#uiHow[hidden],#uiCols[hidden]{display:none}
-/* colour pick: clay balls */
-#uiCols{position:fixed;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:12px;padding:8px 14px;border-radius:999px;
-  bottom:max(148px,calc(env(safe-area-inset-bottom) + 140px));background:rgba(43,26,18,.45);border:2px solid rgba(255,224,168,.45)}
-#uiCols button{width:30px;height:30px;border-radius:50%;padding:0;cursor:pointer;border:3px solid #2b1a12;background:var(--c);
-  background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 45%,rgba(0,0,0,.25));box-shadow:0 3px 0 #2b1a12;transition:transform .15s cubic-bezier(.3,2,.5,1)}
-#uiCols button[data-on="1"]{transform:scale(1.25) translateY(-2px);box-shadow:0 0 0 3px #ffd23f,0 4px 0 3px #2b1a12}
+/* ---------- buttons: one shape, gold for the main thing, green for the rest ---------- */
+.btn{--hi:#ffe27a;--mid:#ffb021;--lo:#f3810f;--lip:#a4500a;position:relative;display:block;margin:0;cursor:pointer;color:#fff;
+  font-size:max(19px,calc(23 * var(--s)));line-height:1;padding:.62em 1.3em .7em;min-height:48px;width:calc(250 * var(--s));min-width:200px;max-width:100%;
+  border:max(3px,.13em) solid var(--ink);border-radius:99em;background:linear-gradient(var(--hi),var(--mid) 52%,var(--lo));
+  box-shadow:inset 0 .13em 0 rgba(255,255,255,.55),inset 0 -.17em 0 var(--lip),0 .2em 0 var(--ink),0 .5em .8em rgba(30,14,4,.3);
+  -webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;text-shadow:0 .08em 0 var(--ink);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.btn.big{font-size:max(28px,calc(38 * var(--s)));width:calc(300 * var(--s));min-width:220px;padding:.45em 1em .55em}
+.btn.alt{--hi:#b6ea62;--mid:#74c437;--lo:#479a2b;--lip:#2c6a1c}
+.icon{position:absolute;display:grid;place-items:center;width:max(44px,calc(48 * var(--s)));height:max(44px,calc(48 * var(--s)));padding:0;cursor:pointer;color:#fff;border:3px solid var(--ink);border-radius:50%;
+  font-size:max(24px,calc(27 * var(--s)));line-height:1;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;touch-action:manipulation;
+  background:linear-gradient(#ffe27a,#ffb021 52%,#f3810f);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -3px 0 #a4500a,0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.icon svg{width:58%;height:58%;display:block}
+.icon.left{top:calc(var(--t) + 12px);left:calc(var(--l) + 12px)}
+.icon.right{top:calc(var(--t) + 12px);right:calc(var(--r) + 12px)}
+@media (hover:hover){.btn:hover,.icon:hover{filter:brightness(1.07)}}
+.btn:active{transform:translateY(.14em);box-shadow:inset 0 .13em 0 rgba(255,255,255,.4),inset 0 -.1em 0 var(--lip),0 .06em 0 var(--ink)}
+.icon:active{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 1px 0 var(--ink)}
+:is(button,input):focus{outline:none}
+:is(button,input):focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink),0 0 0 10px var(--ink)}
 
-/* HUD + toasts in the display font, warm */
-body.uk #toast{color:#ffd23f}
-body.uk .sc{color:#fff3b0}
-/* end screens: no share button */
-#share{display:none!important}
-/* end screens: Rematch (#play) + Home only; everything else hidden */
-body[data-uis=over] #modes,body[data-uis=over] #share{display:none!important}
-body[data-uis=over] #acts{display:flex!important;flex-direction:column;align-items:center;gap:14px}
-body[data-uis=over] #acts[hidden]{display:none!important}
-body #scr #acts button:not(#play),body #home,body #homeBtn{font:400 clamp(20px,5.6vw,24px)/1 'Lilita One',system-ui,sans-serif!important;color:#fff!important;text-shadow:0 .08em 0 #2b1a12!important;-webkit-text-stroke:.12em #2b1a12!important;paint-order:stroke fill;
-  min-width:min(220px,64vw);padding:13px 26px 15px!important;border:3px solid #2b1a12!important;border-radius:999px!important;
-  background:radial-gradient(ellipse at 35% 20%,#fff6b0 0,rgba(255,246,176,0) 40%),linear-gradient(#ffd84a,#ffa81f 55%,#f07a12)!important;box-shadow:inset 0 -5px 0 rgba(160,60,0,.35),inset 0 4px 0 rgba(255,255,255,.5),0 5px 0 #2b1a12!important}
-/* home: the two buttons stacked, never overlapping (Play vs CPU = #play, Play vs Friend = #modes) */
-body[data-uis=title] #acts{display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px!important}
-body[data-uis=title] #modes{position:static!important;transform:none!important;width:auto!important;max-width:none!important;margin:0!important}
-body[data-uis=title] #modes button{min-width:min(260px,72vw);padding:13px 26px 15px!important;font-size:clamp(19px,5.4vw,23px)!important}
-@media (max-height:700px){body #scr #play.btn{padding:12px 26px 14px!important;font-size:clamp(26px,8vw,34px)!important}body[data-uis=title] #modes button{padding:10px 22px 12px!important}}
-/* how-to overlay (first launch) + "?" on home */
-#uiHowto{position:fixed;inset:0;z-index:40}
-#uiHowto[hidden],#uiQ[hidden]{display:none}
-#uiHowto canvas{position:absolute;inset:0;width:100%;height:100%}
-#uiHowto .htCard{position:absolute;left:50%;transform:translateX(-50%);bottom:max(28px,calc(env(safe-area-inset-bottom) + 20px));width:min(360px,90vw);display:flex;flex-direction:column;align-items:center;gap:12px;
-  padding:16px 18px 12px;border:4px solid #2b1a12;border-radius:24px;background:linear-gradient(#fff3d6,#ffd79a);box-shadow:0 6px 0 #2b1a12,0 14px 26px rgba(0,0,0,.35)}
-#uiHowto .htDots{display:flex;gap:8px}#uiHowto .htDots i{width:10px;height:10px;border-radius:50%;background:rgba(43,26,18,.25)}#uiHowto .htDots i.on{background:#ff6fae;box-shadow:0 0 0 2px #2b1a12}
-#uiHowto .htLine{margin:0;min-height:2.5em;display:flex;align-items:center;text-align:center;font:400 clamp(17px,4.8vw,21px)/1.2 'Lilita One',system-ui,sans-serif;color:#5a3218}
-#uiHowto .htGo{font:400 clamp(26px,7.5vw,32px)/1 'Lilita One',system-ui,sans-serif;color:#fff;-webkit-text-stroke:.14em #2b1a12;paint-order:stroke fill;text-shadow:0 .08em 0 #2b1a12;
-  width:100%;padding:14px 20px 16px;border:4px solid #2b1a12;border-radius:999px;cursor:pointer;background:linear-gradient(#ffd84a,#ffa81f 55%,#f07a12);box-shadow:inset 0 5px 0 rgba(255,255,255,.5),0 6px 0 #2b1a12}
-#uiHowto .htSkip{background:none;border:0;cursor:pointer;font:400 15px/1 'Lilita One',system-ui,sans-serif;color:#8a5a35;text-decoration:underline;padding:6px}
-#uiQ{position:fixed;z-index:5;top:max(14px,calc(env(safe-area-inset-top) + 10px));left:14px;width:44px;height:44px;border-radius:50%;cursor:pointer;
-  font:400 26px/1 'Lilita One',system-ui,sans-serif;color:#fff;-webkit-text-stroke:.12em #2b1a12;paint-order:stroke fill;border:3px solid #2b1a12;background:linear-gradient(#ffd84a,#f39a1a);box-shadow:0 4px 0 #2b1a12}
+/* ---------- scenery ---------- */
+#scene{position:fixed;inset:0;z-index:2;overflow:hidden;background:#d99a4a;transition:opacity .28s,visibility 0s .28s;opacity:0;visibility:hidden;pointer-events:none}
+body:is([data-screen=loading],[data-screen=home],[data-screen=help],[data-screen=lobby],[data-screen=result],[data-screen=broken]) #scene{opacity:1;visibility:visible;transition:none}
+#paint,#stage{position:absolute;inset:0;width:100%;height:100%}
+#scene>div{position:absolute;inset:0}
+.leaves canvas{position:absolute;display:block;transform-origin:0 50%;will-change:transform;animation:sway 5s ease-in-out infinite alternate}
+.leaves canvas:nth-child(2n){animation-duration:6.4s;animation-delay:-2s}
+@keyframes sway{from{rotate:-1.6deg}to{rotate:2.2deg}}
+.motes i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff3c0;box-shadow:0 0 8px 2px rgba(255,240,170,.6);animation:mote 9s linear infinite;opacity:0}
+@keyframes mote{0%{opacity:0;transform:none}20%,70%{opacity:.75}100%{opacity:0;transform:translate(34px,-150px)}}
+.rays,.clouds,.water{display:none}
+#scene[data-kind=sky] :is(.rays,.clouds),#scene[data-kind=dusk] .water{display:block}
+#scene[data-kind=sky] :is(.leaves,.motes),#scene[data-kind=dusk] .motes{display:none}
+#scene .rays{inset:auto;left:var(--sunx);top:var(--suny);width:240vmax;height:240vmax;margin:-120vmax;background:repeating-conic-gradient(rgba(255,252,220,.2) 0 9deg,transparent 9deg 22.5deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 75%);mask:radial-gradient(closest-side,#000 10%,transparent 75%);animation:turn 60s linear infinite}
+@keyframes turn{to{rotate:360deg}}
+.clouds i{position:absolute;left:0;width:calc(210 * var(--s));height:calc(96 * var(--s));background:center/contain no-repeat var(--cloud);animation:drift 9s linear infinite}
+.clouds i:nth-child(1){top:44%;animation-delay:-2s}
+.clouds i:nth-child(2){top:62%;animation-duration:6s;animation-delay:-4.6s;scale:1.35}
+.clouds i:nth-child(3){top:53%;animation-duration:12s;animation-delay:-8s;scale:.7}
+.clouds i:nth-child(4){top:72%;animation-duration:7s;animation-delay:-1s;scale:.95}
+@keyframes drift{from{transform:translateX(calc(100vw + 60px))}to{transform:translateX(calc(-300 * var(--s) - 60px))}}
+#scene .water{top:var(--sea);bottom:auto;height:100%}
+.water i{position:absolute;inset:0 -300px;background:repeat-x 0 0/300px 100% var(--wave);animation:swell 5s linear infinite}
+.water i:first-child{top:-14px;opacity:.55;animation-duration:8s;animation-direction:reverse}
+@keyframes swell{to{transform:translateX(300px)}}
 
-/* friend lobby: same card + gold pill language */
-#lobby button{font:400 clamp(18px,5vw,22px)/1 'Lilita One',system-ui,sans-serif!important;color:#fff!important;-webkit-text-stroke:.12em #2b1a12;paint-order:stroke fill;text-shadow:0 .08em 0 #2b1a12;
-  padding:12px 24px 14px!important;border:3px solid #2b1a12!important;border-radius:999px!important;background:linear-gradient(#ffd84a,#ffa81f 55%,#f07a12)!important;box-shadow:inset 0 4px 0 rgba(255,255,255,.5),0 5px 0 #2b1a12!important}
-#lobby,#lobby *{font-family:'Lilita One',system-ui,sans-serif}
-/* TONGUE TWIST action button (play screen): hero gold pill, thumb-sized, swirl icon, squash on press */
-#twist,.twist,#twistBtn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:12px;min-width:min(300px,82vw);min-height:76px;padding:14px 28px 16px!important;
-  font:400 clamp(26px,7.6vw,34px)/1 'Lilita One',system-ui,sans-serif!important;letter-spacing:.02em;color:#fff!important;-webkit-text-stroke:.14em #2b1a12;paint-order:stroke fill;text-shadow:0 .08em 0 #2b1a12!important;
-  border:4px solid #2b1a12!important;border-radius:999px!important;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
-  background:radial-gradient(ellipse at 35% 20%,#fff6b0 0,rgba(255,246,176,0) 40%),linear-gradient(#ffd84a,#ffa81f 55%,#f07a12)!important;
-  box-shadow:inset 0 -6px 0 rgba(160,60,0,.35),inset 0 5px 0 rgba(255,255,255,.5),0 7px 0 #2b1a12,0 14px 24px rgba(60,20,0,.35)!important;
-  transition:transform .09s cubic-bezier(.3,1.8,.5,1),box-shadow .09s}
-#twist::before,.twist::before,#twistBtn::before{content:'';flex:none;width:1.25em;height:1.25em;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M6 20c0-8 7-14 14-14s13 5 13 12-5 11-11 11-9-4-9-8 3-7 7-7 5 3 5 5' stroke='%232b1a12' stroke-width='8'/%3E%3Cpath d='M6 20c0-8 7-14 14-14s13 5 13 12-5 11-11 11-9-4-9-8 3-7 7-7 5 3 5 5' stroke='%23ff6fae' stroke-width='4.5'/%3E%3Cpath d='M34 20c0 8-7 14-14 14' stroke='%232b1a12' stroke-width='8'/%3E%3Cpath d='M34 20c0 8-7 14-14 14' stroke='%23a35ee0' stroke-width='4.5'/%3E%3C/g%3E%3Ccircle cx='25' cy='23' r='3.4' fill='%23ffd0e4' stroke='%232b1a12' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;
-  animation:twSpin 2.4s linear infinite}
-@keyframes twSpin{to{transform:rotate(360deg)}}
-#twist:active,.twist:active,#twistBtn:active,#twist.on,.twist.on{transform:translateY(4px) scale(1.07,.88)!important;box-shadow:inset 0 -4px 0 rgba(160,60,0,.35),0 3px 0 #2b1a12!important}
-#twist[hidden],.twist[hidden],#twistBtn[hidden]{display:none!important}
+/* ---------- full screens: head, picture, buttons in one centred stack ---------- */
+#ui{position:fixed;inset:0;z-index:3;pointer-events:none}
+.screen{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);justify-items:center;
+  padding:calc(var(--t) + 40 * var(--s)) calc(var(--r) + 16px) calc(var(--b) + max(18px,34 * var(--s))) calc(var(--l) + 16px)}
+.screen .spot{align-self:stretch;width:100%;display:grid;place-items:center}
+.stack{display:flex;flex-direction:column;align-items:center;gap:calc(15 * var(--s));max-width:100%}
+:is(.stack,.card,#home,#result) :is(button,input,label){pointer-events:auto}
+@media (max-height:540px) and (orientation:landscape){
+  .screen{grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr);padding:calc(var(--t) + 12px) calc(var(--r) + 16px) calc(var(--b) + 16px) calc(var(--l) + 16px);row-gap:12px}
+  .screen>:is(.head,.logo){grid-area:1/1;align-self:center}
+  .screen>.stack{grid-area:2/1}
+  .screen>.spot{grid-area:1/2/3/3}
+  .screen>.logo{margin:0;font-size:calc(62 * var(--s))}
+  #result .head{margin:0;gap:calc(4 * var(--s))}
+  .screen .stack{gap:calc(12 * var(--s))}
+}
+
+/* ---------- home ---------- */
+.logo{position:relative;margin:max(26 * var(--s),62px - 40 * var(--s)) 0 0;width:4.5em;height:2.1em;font-size:calc(75 * var(--s));line-height:1;font-weight:400;isolation:isolate}
+.logo .w{position:absolute;left:0;right:0;text-align:center;animation:rock 3.6s ease-in-out infinite alternate}
+.logo .w1{top:0;--a:-3.6deg;--c:#ff7ab8;--d:#f04e95}
+.logo .w2{top:1.16em;--a:2.6deg;--c:#b48bff;--d:#8450ec;animation-delay:-1.8s}
+.logo .w::before{content:attr(data-t);position:absolute;inset:0;color:var(--ink);-webkit-text-stroke:.18em var(--ink);text-shadow:0 .09em 0 var(--ink)}
+.logo .w i{position:relative;font-style:normal;background:linear-gradient(#fff4fb 12%,var(--c) 50%,var(--d) 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes rock{from{rotate:calc(var(--a) - 1.1deg)}to{rotate:calc(var(--a) + 1.1deg)}}
+/* the two tongues: a drawn strip slides sideways by exactly one wave, so the compositor does all the work */
+.logo .strip{position:absolute;left:0;top:.56em;width:100%;height:1em;overflow:hidden}
+.logo .strip i{position:absolute;left:0;top:0;width:7.5em;height:1em;background:0 0/100% 100% no-repeat;will-change:transform;animation:slide 4.4s linear infinite}
+@keyframes slide{to{transform:translateX(-3em)}}
+.logo .end{position:absolute;top:.95em;width:.22em;height:.22em;margin-left:-.11em;border-radius:50%;background:var(--c);border:.035em solid var(--ink);animation:tip 2.2s cubic-bezier(.37,0,.63,1) infinite alternate}
+.logo .end.tip{width:.33em;height:.33em;margin:-.055em -.165em;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--c) 45%)}
+@keyframes tip{from{transform:translateY(-.19em)}to{transform:translateY(.19em)}}
+
+.cols{display:flex;gap:calc(4 * var(--s));margin:0;padding:calc(3 * var(--s)) calc(8 * var(--s));border:0;border-radius:99px;background:rgba(43,26,18,.5)}
+.cols input{appearance:none;-webkit-appearance:none;position:relative;width:max(44px,calc(46 * var(--s)));height:max(44px,calc(46 * var(--s)));margin:0;border-radius:50%;cursor:pointer}
+.cols input::before{content:'';position:absolute;inset:16%;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 9%,rgba(255,255,255,0) 34%),radial-gradient(circle at 50% 42%,transparent 48%,rgba(20,8,0,.32) 100%),var(--c);transition:inset .18s cubic-bezier(.3,2.2,.5,1),box-shadow .18s}
+.cols input:checked::before{inset:6%;box-shadow:0 0 0 3px #fff}
+.cols input:focus-visible{outline-offset:-1px;box-shadow:none}
+#home{transition:none}
+body[data-screen=loading] #home :is(.stack,.icon){visibility:hidden}
+body:not([data-screen=loading]) .loader{display:none}
+body[data-screen=home] #home.first :is(.stack>*,.icon){animation:pop .45s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+#home .stack>:nth-child(1){--i:1}#home .stack>:nth-child(2){--i:2}#home .stack>:nth-child(3){--i:3}#home .icon{--i:4}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.loader{display:flex;gap:10px}
+.loader i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:var(--pink);animation:hop .5s cubic-bezier(.2,.6,.4,1) infinite alternate}
+.loader i:nth-child(2){animation-delay:.16s}.loader i:nth-child(3){animation-delay:.32s}
+@keyframes hop{to{transform:translateY(-18px)}}
+
+/* ---------- result ---------- */
+#result .head{display:flex;flex-direction:column;align-items:center;gap:calc(8 * var(--s));margin-top:calc(22 * var(--s));max-width:560px}
+#result .title{font-size:calc(52 * var(--s));animation:drop .5s cubic-bezier(.3,1.6,.5,1) both}
+.time{font-size:calc(82 * var(--s));line-height:1;font-variant-numeric:tabular-nums;-webkit-text-stroke-width:.13em;animation:drop .5s .15s cubic-bezier(.3,1.6,.5,1) both}
+.best{font-size:calc(25 * var(--s));line-height:1;padding:.32em .8em .38em;border:3px solid var(--ink);border-radius:99em;background:linear-gradient(#ff9cca,#ff5fa6);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 4px 0 var(--ink);margin:calc(4 * var(--s)) 0 calc(8 * var(--s));rotate:-4deg;animation:slam .5s .55s cubic-bezier(.2,1.8,.4,1) both}
+#result .line{animation:drop .5s .3s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) scale(.9)}}
+@keyframes slam{from{opacity:0;transform:scale(2.6)}}
+.late>*{animation:late .4s .75s cubic-bezier(.3,1.7,.5,1) both}      /* appear late, so a tap meant for the climb can't land on them */
+.late>:nth-child(2){animation-delay:.85s}
+@keyframes late{from{opacity:0;visibility:hidden;transform:translateY(40px)}1%{visibility:visible}}
+.confetti{position:fixed;top:-24px;width:10px;height:16px;border-radius:3px;z-index:4;pointer-events:none;animation:fall var(--d) cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes fall{to{transform:translate(var(--x),112vh) rotate(var(--a))}}
+
+@media (max-height:540px) and (orientation:landscape){#result .title{font-size:calc(42 * var(--s))}.time{font-size:calc(62 * var(--s))}}
+
+/* ---------- pause, how-to and error: over a dimmed picture ---------- */
+.veil{position:absolute;inset:0;z-index:5;display:grid;place-items:center;overflow:auto;pointer-events:auto;background:rgba(30,17,8,.62);
+  padding:calc(var(--t) + 14px) calc(var(--r) + 14px) calc(var(--b) + 14px) calc(var(--l) + 14px);animation:fade .15s both}
+@keyframes fade{from{opacity:0}}
+.veil>*{animation:pop .3s cubic-bezier(.3,1.6,.5,1) both}
+#pause .title{font-size:calc(60 * var(--s))}
+#pause .icon{position:relative;margin-top:calc(4 * var(--s));width:max(48px,calc(56 * var(--s)));height:max(48px,calc(56 * var(--s)))}
+.card{display:flex;flex-direction:column;align-items:center;gap:calc(14 * var(--s));width:min(100%,440 * var(--s));padding:calc(20 * var(--s)) calc(16 * var(--s)) calc(22 * var(--s));border:4px solid var(--ink);border-radius:28px;background:linear-gradient(#fff8e6,#ffe3b0);color:var(--ink);box-shadow:inset 0 4px 0 #fff,0 8px 0 var(--ink)}
+.card p{margin:0;font-size:18px;line-height:1.35;text-align:center;text-wrap:balance}
+.steps{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:calc(10 * var(--s))}
+.steps li{display:grid;grid-template-columns:calc(118 * var(--s)) 1fr;align-items:center;gap:14px;font-size:max(17px,calc(19 * var(--s)));line-height:1.2}
+.steps .pic{position:relative;height:calc(92 * var(--s));border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:linear-gradient(#8fd6ff,#e9f7d8)}
+.steps .pic canvas{position:absolute;inset:0;width:100%;height:100%}
+.steps .pic svg{position:absolute;right:4px;bottom:2px;width:calc(34 * var(--s));height:auto}
+.steps small{display:block;text-wrap:balance;margin-top:5px;font-size:max(15px,calc(15.5 * var(--s)));color:#7a5230}
+kbd{display:inline-block;padding:.1em .45em .16em;border:2px solid var(--ink);border-bottom-width:4px;border-radius:7px;background:#fff;font:inherit;font-size:.9em;color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+.touch .keys{display:none}
+@media (max-height:540px) and (orientation:landscape){
+  #howto .card{width:min(100%,720px)}.steps{grid-template-columns:1fr 1fr}
+  #pause .stack{display:grid;grid-template-columns:auto auto;justify-items:center;gap:14px 18px}#pause :is(.title,.line,#resume){grid-column:1/-1}#pause .icon{grid-column:1/-1}
+}
+
+/* ---------- 3-2-1 ---------- */
+#count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:22vh;gap:10px}
+#count .line{font-size:max(22px,calc(26 * var(--s)))}
+#count b{font-weight:400;font-size:calc(130 * var(--s));line-height:1;color:var(--gold);-webkit-text-stroke-width:.12em}
+#count b.hit{animation:slam .24s cubic-bezier(.2,1.6,.4,1) both}
+
+/* ---------- HUD: a slim gauge, a pause button, and things that appear only when they matter ---------- */
+#hud{position:absolute;inset:0;overflow:hidden}
+#hud button{pointer-events:auto}
+#hud{transition:opacity .3s}#hud.done{opacity:0;visibility:hidden}                    /* the finish belongs to the chameleons */
+#gauge{--w:calc(14 * var(--s));position:absolute;right:calc(var(--r) + 20px);top:calc(var(--t) + 12px + max(44px,48 * var(--s)) + 44px);width:var(--w);height:clamp(130px,42vh,400px)}
+.tube{position:absolute;inset:0;border:3px solid var(--ink);border-radius:99px;background:linear-gradient(90deg,#7a4a26,#b77a46 45%,#8a5530);overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.sea{position:absolute;inset:0;background:linear-gradient(#b5f0ff 0 4px,#2fb4ee 4px,#1479c4);transform:translateY(100%)}
+#gauge .top{position:absolute;left:50%;bottom:100%;width:calc(30 * var(--s));height:calc(30 * var(--s));margin:0 0 -5px calc(-15 * var(--s));z-index:1}
+#gauge .top svg{width:100%;height:100%;display:block}
+.face{--f:max(26px,calc(29 * var(--s)));display:block;width:var(--f);height:var(--f);border-radius:50%;border:3px solid var(--ink);background:var(--c) center/cover no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+#gauge .face{position:absolute;bottom:calc(var(--f) / -2);left:50%;margin-left:calc(var(--f) * -.5);will-change:transform}
+#gauge .face.me{z-index:2}
+#gauge.danger .tube{animation:alarm .5s ease-in-out infinite alternate}
+@keyframes alarm{to{box-shadow:0 0 0 4px #ff5a4a}}
+#danger{position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgba(10,90,190,.62));opacity:0;transition:opacity .4s}
+#danger.on{opacity:1;animation:throb .7s ease-in-out infinite alternate}
+@keyframes throb{to{opacity:.45}}
+.tag{position:absolute;left:0;top:0;font-size:max(15px,calc(16 * var(--s)));line-height:1;-webkit-text-stroke-width:.26em;opacity:0;transition:opacity .25s;white-space:nowrap}
+.tag.on{opacity:1}
+#arrow{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;opacity:0;transition:opacity .2s}
+#arrow.on{opacity:1}
+#arrow .face{--f:40px;position:absolute;left:6px;top:6px}
+#arrow b{position:absolute;inset:0;transform:rotate(var(--a,0deg))}
+#arrow b::before,#arrow b::after{content:'';position:absolute;left:50%;top:-14px;margin-left:-13px;border:13px solid transparent;border-bottom:17px solid var(--ink);border-top:0}
+#arrow b::after{top:-8px;margin-left:-8px;border-width:0 8px 10px;border-bottom-color:#fff}
+
+#tip{position:absolute;left:50%;top:0;display:flex;align-items:center;gap:8px;width:max-content;max-width:min(78vw,420px);opacity:0;transition:opacity .2s;font-size:max(20px,calc(23 * var(--s)));line-height:1.1;-webkit-text-stroke:.24em var(--ink);paint-order:stroke fill;text-shadow:0 .09em 0 var(--ink)}
+#tip.on{opacity:1}#tip.left{flex-direction:row-reverse}
+#tip svg{flex:none;width:calc(44 * var(--s));height:calc(50 * var(--s));overflow:visible}
+#tip kbd{font-size:.8em}
+#tip.tap svg{animation:tap .8s ease-in-out infinite}
+#tip.down svg{animation:swipe 1.1s ease-in-out infinite}
+@keyframes tap{0%,60%,100%{transform:none}30%{transform:translateY(-7px) scale(.86)}}
+@keyframes swipe{0%{transform:translateY(-14px);opacity:0}25%{opacity:1}75%,100%{transform:translateY(16px);opacity:0}}
+
+/* The twist button is a round icon that stays put; at a gap it opens into the full gold pill. */
+#twistBar{position:absolute;left:0;right:0;bottom:calc(var(--b) + max(16px,24 * var(--s)));margin:auto;width:min(100%,520px);display:flex;justify-content:flex-end;padding:0 calc(var(--r) + 14px) 0 calc(var(--l) + 14px)}
+#twistBtn{--h:max(62px,calc(72 * var(--s)));display:flex;align-items:center;justify-content:flex-end;height:var(--h);padding:0;cursor:pointer;color:#fff;border:4px solid var(--ink);border-radius:99em;touch-action:manipulation;
+  background:linear-gradient(#ffb3d6,#ff6fae 52%,#e23f86);box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -5px 0 #9c2258,0 5px 0 var(--ink);animation:pop .28s cubic-bezier(.3,2,.5,1) both;transition:transform .08s}
+#twistBtn i{flex:none;display:grid;place-items:center;width:calc(var(--h) - 8px);height:calc(var(--h) - 8px)}
+#twistBtn i svg{width:80%;height:80%}
+#twistBtn span{display:none;font-size:max(25px,calc(31 * var(--s)));line-height:1;padding:0 .1em 0 .75em;white-space:nowrap;-webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;text-shadow:0 .08em 0 var(--ink)}
+#twistBtn.gap{animation:gap .34s cubic-bezier(.3,1.9,.5,1) both,beat .5s .34s ease-in-out infinite alternate}
+#twistBtn.gap span{display:block}
+@keyframes gap{from{transform:scaleX(.5)}}
+@keyframes beat{to{transform:scale(1.045);filter:brightness(1.1)}}
+#twistBtn em{display:none}                                    /* the lesson: a tapping hand (or the key to press) on the button itself */
+#twistBtn.teach em{position:absolute;display:block;right:calc(var(--r) + 28px);bottom:calc(100% + 10px);font-size:calc(26 * var(--s))}
+.touch #twistBtn.teach em{bottom:calc(100% - 8px)}
+#twistBtn em svg{display:none;width:calc(48 * var(--s));height:calc(56 * var(--s));rotate:180deg;animation:tap .8s ease-in-out infinite}
+.touch #twistBtn em svg{display:block}.touch #twistBtn em kbd{display:none}
+#twistBtn:active{animation:none;transform:translateY(4px) scale(.97)}
+
+@media (max-height:540px) and (orientation:landscape){#twistBar{width:100%}}
+
+/* hazard stamps: a comic sticker beside the chameleon, gone in under a second */
+#stamp{position:absolute;left:0;top:0;width:calc(150 * var(--s));height:calc(150 * var(--s));margin:calc(-75 * var(--s));opacity:0}
+#stamp>div{position:absolute;inset:0;animation:stamp .92s both}
+#stamp svg{width:100%;height:100%;overflow:visible;display:block}
+#stamp b{position:absolute;left:50%;bottom:-6%;translate:-50% 0;font-weight:400;font-size:calc(34 * var(--s));line-height:1;white-space:nowrap;rotate:-6deg}
+#stamp.on{opacity:1}
+@keyframes stamp{0%{opacity:0;transform:scale(2) rotate(14deg)}14%{opacity:1;transform:scale(.92) rotate(-7deg)}22%,80%{opacity:1;transform:scale(1) rotate(-5deg)}100%{opacity:0;transform:scale(.8) rotate(-5deg)}}
+#stamp .jaw1{transform-origin:20% 52%;animation:chomp .22s 2 alternate}
+#stamp .jaw2{transform-origin:20% 52%;animation:chomp2 .22s 2 alternate}
+@keyframes chomp{from{transform:rotate(-26deg)}}
+@keyframes chomp2{from{transform:rotate(22deg)}}
+#stamp .wing{transform-origin:52% 48%;animation:flap .13s 7 alternate}
+@keyframes flap{to{transform:rotate(38deg) scaleY(.7)}}
+
+/* friend lobby (net.js builds it): same type and buttons */
+#ttLobby :is(h2,button:not(.x),.tl-code){font-family:var(--font);font-weight:400}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
+  .late>*{animation-delay:.6s!important}
+  #stamp>div{animation:hold .9s both!important}
+  @keyframes hold{0%,90%{opacity:1}100%{opacity:0}}
+  .clouds i:nth-child(1){left:4%}.clouds i:nth-child(2){left:60%}.clouds i:nth-child(3){left:38%}.clouds i:nth-child(4){left:-8%}
+  .motes{display:none}
+  #danger.on{opacity:.9}
+}

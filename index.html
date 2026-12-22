@@ -6,31 +6,117 @@
 <title>Tongue Twister</title>
 <meta name="description" content="A co-op climb for two chameleons. Sling up the tree by your tongue, twist past your buddy at the gaps, and beat the rising water.">
 <meta name="theme-color" content="#2c5a22">
+<link rel="icon" href="icons/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tongue Twister">
+<meta property="og:description" content="Two chameleons, one tree, rising water. Sling up by your tongue and climb together.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A green and a purple chameleon face to face on a branch under the Tongue Twister logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="vendor/fonts/lilita-one.css">
 <link rel="stylesheet" href="css/shell.css">
 <link rel="stylesheet" href="css/ui.css">
 </head>
-<body>
-<canvas id="c" aria-label="Tongue Twister game"></canvas>
-<button id="mute" class="ui" aria-label="Toggle sound"></button>
-<div id="modes" class="ui"></div>
-<button id="share" class="ui" hidden>Share score</button>
-<div id="hud" hidden></div>
-<div id="toast" aria-live="polite"></div>
-<div id="hint"></div>
-<div id="scr" hidden><div id="sx"></div><div id="sn" class="ol"></div><div id="acts"><button id="play" class="btn" type="button"></button></div><p id="st" class="ol"></p></div>
+<body data-screen="loading">
+<canvas id="c" aria-label="Tongue Twister: tap to climb"></canvas>
+
+<!-- Scenery behind the full screens: painted once per size, moved by CSS. #stage holds the 3D chameleons. -->
+<div id="scene" aria-hidden="true">
+  <canvas id="paint"></canvas>
+  <div class="rays"></div>
+  <div class="clouds"><i></i><i></i><i></i><i></i></div>
+  <div class="motes"></div>
+  <canvas id="stage"></canvas>
+  <div class="water"><i></i><i></i></div>
+  <div class="leaves"></div>
+</div>
+
+<main id="ui">
+  <section id="home" class="screen">
+    <h1 class="logo" aria-label="Tongue Twister"></h1>
+    <div class="spot"><div class="loader" role="status" aria-label="Loading"><i></i><i></i><i></i></div></div>
+    <div class="stack">
+      <fieldset id="cols" class="cols"><legend class="sr">Your colour</legend></fieldset>
+      <button id="play" class="btn big" type="button">Play</button>
+      <button id="friend" class="btn alt" type="button">Play with a Friend</button>
+    </div>
+    <button id="help" class="icon left" type="button" aria-label="How to play">?</button>
+    <button class="icon right snd" type="button" aria-label="Sound"></button>
+  </section>
+
+  <section id="result" class="screen" aria-labelledby="rTitle" hidden>
+    <div class="head">
+      <h2 id="rTitle" class="title" tabindex="-1"></h2>
+      <p id="rTime" class="time"></p>
+      <p id="rBest" class="best">New best!</p>
+      <p id="rLine" class="line"></p>
+    </div>
+    <div class="spot"></div>
+    <div class="stack late">
+      <button id="again" class="btn big" type="button">Climb again</button>
+      <button id="rHome" class="btn alt" type="button">Home</button>
+    </div>
+  </section>
+
+  <div id="hud" hidden>
+    <div id="danger" aria-hidden="true"></div>
+    <div id="gauge" role="img" aria-label="Climb progress">
+      <span class="top"></span>
+      <div class="tube"><i class="sea"></i></div>
+      <span class="face bud"></span><span class="face me"></span>
+    </div>
+    <span id="tagMe" class="tag">You</span><span id="tagBud" class="tag">Buddy</span>
+    <div id="arrow" aria-hidden="true"><b></b><span class="face"></span></div>
+    <div id="tip" role="status"></div>
+    <div id="stamp" aria-hidden="true"></div>
+    <div id="twistBar"><button id="twistBtn" type="button" aria-label="Tongue twist: sling past your buddy" hidden><span>Tongue Twist</span><i></i><em></em></button></div>
+    <button id="pauseBtn" class="icon right" type="button" aria-label="Pause"></button>
+  </div>
+  <div id="count" hidden><p class="line">Beat the water to the top!</p><b></b></div>
+
+  <section id="pause" class="veil" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
+    <div class="stack">
+      <h2 id="pTitle" class="title" tabindex="-1">Paused</h2>
+      <p id="pLine" class="line">Your friend is still climbing!</p>
+      <button id="resume" class="btn big" type="button">Resume</button>
+      <button id="restart" class="btn alt" type="button">Restart</button>
+      <button id="pHome" class="btn alt" type="button">Home</button>
+      <button class="icon snd" type="button" aria-label="Sound"></button>
+    </div>
+  </section>
+
+  <section id="howto" class="veil" role="dialog" aria-modal="true" aria-labelledby="hTitle" hidden>
+    <div class="card">
+      <h2 id="hTitle" class="title" tabindex="-1">How to climb</h2>
+      <ol class="steps"></ol>
+      <button id="gotIt" class="btn" type="button">Got it</button>
+    </div>
+  </section>
+
+  <section id="broken" class="veil" role="alert" hidden>
+    <div class="card">
+      <h2 class="title">Oh no, no tree!</h2>
+      <p id="bLine"></p>
+      <button id="reload" class="btn" type="button">Try again</button>
+    </div>
+  </section>
+  <p id="live" class="sr" aria-live="polite"></p>
+</main>
+
 <!-- Plain scripts sharing one global scope, in dependency order. No build step. -->
 <script src="js/world.js"></script>
-<script src="js/extras.js"></script>
 <script src="js/cham.js"></script>
 <script src="js/music.js"></script>
-<script src="js/ui.js"></script>
 <script src="js/shell.js"></script>
-<script src="js/polish.js"></script>
+<script src="js/frame.js"></script>
 <script src="js/game.js"></script>
 <script src="js/net.js"></script>
-<script src="js/frame.js"></script>
-<script src="js/clay3d.js"></script>
 <script src="js/world3d.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

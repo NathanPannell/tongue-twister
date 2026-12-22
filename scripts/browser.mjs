@@ -23,8 +23,8 @@ export async function launch() {
   let b; try { b = await chromium.launch({ ...(process.env.CI ? {} : { channel: 'chrome' }), args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required', ...gpu] }); } catch (e) { free(); throw e; }
   return { browser: b, close: async () => { try { await b.close(); } finally { free(); } } };
 }
-export async function open(browser, url, { w = 390, h = 844, query = '', howto = false } = {}) {
-  const phone = Math.min(w, h) < 600, ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: phone ? 2 : 1, hasTouch: phone, isMobile: phone });
+export async function open(browser, url, { w = 390, h = 844, query = '', howto = false, dpr } = {}) {
+  const phone = Math.min(w, h) < 600, ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr || (phone ? 2 : 1), hasTouch: phone && !dpr, isMobile: phone && !dpr });
   const page = await ctx.newPage(), errs = [];
   page.on('pageerror', e => errs.push('pageerror ' + String(e.stack || e).slice(0, 500)));
   page.on('console', m => { const s = m.text(); if ((m.type() === 'error' || m.type() === 'warning') && !/X4122|favicon|GPU stall/.test(s)) errs.push(m.type() + ' ' + s.slice(0, 300)); });

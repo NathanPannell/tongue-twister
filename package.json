@@ -1,16 +1,22 @@
 {
   "name": "tongue-twister",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "directories": {
-    "test": "test"
+  "private": true,
+  "description": "A co-op climb for two chameleons. Sling up the tree by your tongues and beat the rising water.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node scripts/serve.mjs",
+    "lint": "eslint . --max-warnings=0",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:browser": "node --test --test-concurrency=2 \"test/*.spec.mjs\"",
+    "vendor": "node scripts/vendor.mjs",
+    "art": "node scripts/art.mjs",
+    "shots": "node scripts/shot.mjs"
   },
-  "keywords": [],
-  "type": "commonjs",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/nunito": "^5.3.1",
@@ -20,7 +26,6 @@
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "peerjs": "^1.5.5",
-    "prettier": "^3.10.3",
     "qrcode-generator": "^2.0.4",
     "three": "^0.186.1"
   }
