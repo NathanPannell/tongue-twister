@@ -19,8 +19,8 @@ export async function serve(env = {}) {
   return { url, stop: () => p.kill() };
 }
 export async function launch() {
-  const free = await slot(), gpu = process.platform === 'win32' ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
-  let b; try { b = await chromium.launch({ ...(process.env.CI ? {} : { channel: 'chrome' }), args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required', ...gpu] }); } catch (e) { free(); throw e; }
+  const free = await slot(), gpu = process.platform === 'win32' ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+  let b; try { b = await chromium.launch({ channel: 'chrome', args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required', ...gpu] }); } catch (e) { free(); throw e; }
   return { browser: b, close: async () => { try { await b.close(); } finally { free(); } } };
 }
 export async function open(browser, url, { w = 390, h = 844, query = '', howto = false, dpr } = {}) {

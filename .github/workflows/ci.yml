@@ -25,15 +25,12 @@ jobs:
       - name: Secret scan
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --redact --no-banner
   browser:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    runs-on: macos-15                                        # GitHub's Linux machines have no GPU: the 3D would run at about 1 frame a second there
+    timeout-minutes: 20
+    env: { BROWSER_SLOTS: 1 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with: { name: screenshots, path: test-results/, if-no-files-found: ignore }
+      - run: npm run test:browser                            # uses the Chrome that comes with the machine
