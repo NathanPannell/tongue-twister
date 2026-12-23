@@ -65,7 +65,8 @@ test('friend', { timeout: 400000 }, async t => {
     await t.test('no impossible pose in the last message can freeze or blank the other phone', async () => {
       for (const last of [{ p: 'air', a: 0 }, { p: 'wind', a: 0 }, { p: 'haul', a: 0 }, { p: 'haul', a: [3, 60] }, { p: 'reel', a: '@' }]) for (const f of [2, 0]) {
         await a.evaluate(({ last, f }) => { window.__game.start('friend', 7); const me = GAME.me(), b = GAME.buddy(me), q = NET.x.clean({ n: 1, c: 1, x: 9, y: 50, f, ...last }); b.x = q.x; b.y = q.y; NET.x.arrive(b, me, q); NET.x.toCpu(); }, { last, f });
-        await wait(250); const s = await a.evaluate(() => ({ t: window.__game.t, ok: players.every(p => Number.isFinite(p.x) && Number.isFinite(p.y)) && Number.isFinite(GAME.view.y.v) })); assert.ok(s.t > 0.1 && s.ok, JSON.stringify([last, f, s])); assert.deepEqual(errs, []);
+        await a.waitForFunction(() => window.__game.t > 0.3, null, { timeout: 5000 }).catch(() => {});          // a slow frame only delays the clock; a freeze never gets there
+        const s = await a.evaluate(() => ({ t: window.__game.t, ok: players.every(p => Number.isFinite(p.x) && Number.isFinite(p.y)) && Number.isFinite(GAME.view.y.v) })); assert.ok(s.t > 0.3 && s.ok, JSON.stringify([last, f, s])); assert.deepEqual(errs, []);
       }
       await a.evaluate(() => { window.__game.actions.pause(); window.__game.actions.again(); }); assert.deepEqual(await a.evaluate(() => [window.__game.state, window.__game.mode, document.querySelector('#ttLobby').hidden]), ['play', 'cpu', true], 'Restart after a friend left is a new climb with the CPU');
     });

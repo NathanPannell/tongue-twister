@@ -9,3 +9,5 @@
 - **Changing messages?** Raise `V`. Two phones on different versions then get "refresh both" instead of a broken round. Leave `NS` alone, or they cannot meet to find out.
 - **Relay:** each post carries every unconfirmed message, so a lost request costs time, never data. The table is created on first use.
 - **Testing:** `node --test test/net.test.mjs test/friend.spec.mjs`. In the browser console, `NET.stats()` shows the connection kind, round trip and playback delay, and `simNet` changes the test wire.
+
+- **Two 3D pages in one browser stall each other's frames.** Never check "is the game still running?" by reading the clock after a fixed wait; wait for the clock to pass a value, with a deadline. A freeze never reaches it, a slow frame only delays it.

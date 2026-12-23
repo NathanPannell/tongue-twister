@@ -1,5 +1,7 @@
 # Tongue Twister
 
+**[Play it](https://tongue-twister-lime.vercel.app)**
+
 A co-op climb for two chameleons. Sling yourselves up the tree by your tongues, twist past your buddy at the gaps, and reach the sky before the water does. A round takes about a minute. Phone first, and it plays on a computer too.
 
 Built live in 60 minutes at **Vibers League VBL 002** on December 12, 2026, then polished. The original entry is [vbl-002](https://github.com/NathanPannell/vbl-002).
@@ -22,13 +24,14 @@ Climb the branches of your own colour. When your side runs out, your buddy is yo
 
 The game is plain files: no build step, no server, no keys. Copy the repository to any static host and open `index.html`.
 
-- **Vercel, Netlify, Cloudflare Pages, GitHub Pages:** import the repository, choose no framework, leave the build command empty, and serve the root folder.
+- **Vercel:** import the repository and deploy. `vercel.json` has the settings.
+- **Netlify, Cloudflare Pages, GitHub Pages:** import the repository, choose no framework, leave the build command empty, and serve the root folder.
 - **Under a sub-path** such as `yoursite.com/games/tongue-twister/`: works as is, every URL is relative.
 - **In an iframe:** `<iframe src="…/tongue-twister/" allow="autoplay; clipboard-write; web-share; fullscreen"></iframe>`
 
 You only need `index.html`, `manifest.webmanifest`, `og.png`, `icons/`, `css/`, `js/` and `vendor/`. Add `api/` if you want the optional relay described below. Everything else is for development.
 
-For link previews, set the full address of your copy in the `og:image` tag in `index.html`, because most sites ignore relative ones.
+Link previews need the full address of your copy. On Vercel, `scripts/site.mjs` fills in the project's own address when it deploys; set `SITE_URL` if players reach the game at another one, and `WEB_ANALYTICS=1` if you turn on Vercel Web Analytics. Elsewhere, put the full address in the `og:image` tag in `index.html`.
 
 ### Play with a Friend
 
