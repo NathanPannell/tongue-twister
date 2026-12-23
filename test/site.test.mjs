@@ -10,8 +10,10 @@ test('site: full addresses everywhere, under a sub-path too', () => {
     assert.equal(page.slice(page.indexOf('</head>')), html.slice(html.indexOf('</head>')), 'the page body is untouched');
   }
 });
-test('site: analytics only when asked for, and only https addresses', () => {
+test('site: analytics only when asked for, own image kept, only https addresses', () => {
   const src = '/_vercel/insights/script.js', url = 'https://example.com';
   assert.ok(!html.includes(src)); assert.ok(!siteFiles(html, { url, day })['index.html'].includes(src)); assert.ok(siteFiles(html, { url, day, analytics: true })['index.html'].includes(src));
+  const own = siteFiles(html.replace('content="og.png"', 'content="https://cdn.example.com/a.png"').replace('co-op climb for two', 'co-op climb &amp; race for two'), { url, day })['index.html'];
+  assert.equal(own.split('<meta property="og:image" content="https://cdn.example.com/a.png">').length, 2, 'a full address already there is kept'); assert.match(JSON.parse(own.match(/ld\+json">(.*?)<\/script>/)[1]).description, /climb & race/);
   assert.throws(() => siteFiles(html, { url: 'http://example.com', day }), /https/);
 });

@@ -59,7 +59,7 @@ test('friend', { timeout: 400000 }, async t => {
     await t.test('leaving on purpose says so at once and the round goes on, even when the last thing they sent makes no sense', async () => {
       await b.evaluate(() => { const me = GAME.me(), l = GAME.leaves[4]; window.realUpdate = GAME.update; GAME.update = dt => { Object.assign(me, { ph: 'air', att: l, on: null, ground: false, catchL: null }); NET.tick(dt); }; }); await wait(500);
       await b.evaluate(() => { NET.close(); emit('home'); GAME.update = window.realUpdate; GAME.letFall(GAME.me()); }); await says(a, '#ttToast', 'Your buddy left', 1500); assert.deepEqual(await who(a), { remote: false, cpu: true, n: 2 }); assert.equal(await a.evaluate(() => window.__game.state), 'play'); net.length = 0; await wait(800); assert.deepEqual(net, []);
-      const t0 = await a.evaluate(() => window.__game.t); await wait(300); assert.ok(await a.evaluate(() => window.__game.t) > t0, 'the game still runs');
+      const t0 = await a.evaluate(() => window.__game.t); await a.waitForFunction(t0 => window.__game.t > t0 + 0.3, t0, { timeout: 5000 }).catch(() => assert.fail('the game still runs'));
       assert.equal(await a.evaluate(() => { window.__game.actions.pause(); return window.__game.paused; }), true, 'alone with a CPU, pause freezes the climb'); await a.evaluate(() => window.__game.actions.resume());
     });
     await t.test('no impossible pose in the last message can freeze or blank the other phone', async () => {
