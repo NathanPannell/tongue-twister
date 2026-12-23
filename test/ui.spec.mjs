@@ -85,5 +85,5 @@ test('no console errors', () => assert.deepEqual(errs.filter(e => !e.startsWith(
 test('without WebGL the page says so', async () => {
   const ctx = await br.browser.newContext(), p = await ctx.newPage();
   await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
-  await p.goto(srv.url + '?mute=1'); await until('broken', p); assert.ok(await p.isVisible('#reload')); assert.match(await p.textContent('#bLine'), /WebGL/); await ctx.close();
+  await p.goto(srv.url + '?mute=1'); await until('broken', p); await p.waitForSelector('#reload', { state: 'visible', timeout: 5000 }); assert.match(await p.textContent('#bLine'), /WebGL/); await ctx.close();
 });
