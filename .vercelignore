@@ -1,8 +1,10 @@
 node_modules/
 test/
-scripts/
+scripts/*
+!scripts/site.mjs
 docs/
 .github/
 *.md
+*.sql
 eslint.config.js
 package-lock.json
